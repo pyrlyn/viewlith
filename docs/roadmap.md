@@ -5,7 +5,7 @@ The deliverable of this repository is the plan. An implementing agent should cre
 ## P0 — Confirm contracts and reduce risk (before broad code)
 
 - Review existing UILens Swift behavior and Figma concepts only if the user authorizes access. Do not copy code or assets across repositories without permission; use the desired scenarios as product contract.
-- Confirm default host versions/toolchains and minimum platforms. Select a single stable Flutter/Dart version with macOS, Windows, Linux and Web support; document rationale. Decide actual license/dependency policy before implementation.
+- Confirm default host versions/toolchains and minimum platforms. Select a single stable Flutter/Dart version with macOS, Windows, Linux and Web support; document rationale. Respect the approved PolyForm Noncommercial 1.0.0 license and separate commercial licensing model; verify dependency compatibility and contribution rights before implementation.
 - Spike public native rendering of one SwiftUI button on Apple Silicon in a dedicated story host; capture preview with true native surface. Separately spike one DOM fixture in sandboxed iframe. Test actual pointer events and keyboard focus, correct coordinate mapping and safe teardown. Investigate local Web pairing under secure browser restrictions. No arbitrary code execution, no external deploy.
 - Record short decisions for broker language (initial Dart VM), wire schema and preview media baseline (PNG + input), capability contract, generated wrapper placement, consent, build cache and renderer states.
 
