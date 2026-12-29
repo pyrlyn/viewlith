@@ -1,6 +1,6 @@
 # Prompt for the implementing agent
 
-You are implementing Viewlith in this private repository. Read README.md, AGENTS.md, all architecture files and the ordered roadmap. Viewlith is a universal Storybook-like live preview, inspector and test workbench for actual native/framework UI components. Its interface is Flutter and visually consistent across Windows, Linux, macOS and Web; only OS window chrome is native. The native target controls are rendered by their own engines (not reimplemented in Flutter).
+You are implementing Viewlith in this source-available repository (PolyForm Noncommercial 1.0.0). Read README.md, AGENTS.md, all architecture files and the ordered roadmap. Viewlith is a universal Storybook-like live preview, inspector and test workbench for actual native/framework UI components. Its interface is Flutter and visually consistent across Windows, Linux, macOS and Web; only OS window chrome is native. The native target controls are rendered by their own engines (not reimplemented in Flutter).
 
 Implement in incremental reviewed PRs, beginning with P0 and one genuine native vertical slice. Create a durable progress table with source commit, milestone, tests, measurements, actual target OS/SDK, gaps, and next step. No implementation already exists in this repo. Treat all names and architecture as a proposal; reconcile constraints with source/toolchain and document any decision change.
 
