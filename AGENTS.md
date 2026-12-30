@@ -1,5 +1,15 @@
 # Repository instructions
 
+Before changes, read the current
+[Pyrlyn organization policy](https://github.com/pyrlyn/.github/blob/main/docs/Home.md),
+including the Markdown filename rule. Apply only
+[engineering profiles](https://github.com/pyrlyn/.github/blob/main/docs/profiles/index.md)
+relevant to this repository.
+
+Follow more-specific project and nested agent instructions without silently waiving
+mandatory organization safety or owner-approval rules. If applicable instructions conflict
+or the canonical policy is unavailable for a policy-sensitive change, ask the maintainer.
+
 This repository currently contains an architecture and implementation plan only. Do not infer that the planned modules or engines already exist.
 
 - Read README.md and the relevant design pages before implementation. Implement one milestone at a time, with a small reproducible fixture and independent tests.
