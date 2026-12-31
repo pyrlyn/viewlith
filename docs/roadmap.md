@@ -2,6 +2,32 @@
 
 The deliverable of this repository is the plan. An implementing agent should create ordinary scoped PRs one phase at a time, not scaffold all engines at once. Each phase must demonstrably complete its acceptance gate. Stop for genuine user decision or unmet prerequisites, not for routine reversible decisions.
 
+## Status and remaining work
+
+As of 2026-12-31 no phase has started. The repository holds the architecture and this plan, and no module, engine, build or release exists. There are no open issues and no open pull requests. The names P0 to P6 below are phases in order, not priorities. Each phase starts only when the gate of the one before it is met.
+
+First, the next step:
+
+- [ ] **Phase P0: contracts and spikes.** Prove one real SwiftUI button and one real DOM fixture with input, and record the open decisions. Done when the P0 gate has evidence from an actual host. Source: [P0](#p0--confirm-contracts-and-reduce-risk-before-broad-code), [Renderer engines](architecture/renderers.md).
+
+Then, the first usable version:
+
+- [ ] **Phase P1: workbench shell and protocol.** Done when the same shell runs on macOS, Windows, Linux and Web, and the protocol fixtures pass. Source: [P1](#p1--workbench-shell-and-shared-domainprotocol), [Protocol](architecture/protocol.md), [Workbench UI](architecture/workbench-ui.md).
+- [ ] **Phase P2: broker and safe Open Folder.** Done when an untrusted folder never starts a command and a trusted adapter launches the exact fixture. Source: [P2](#p2--broker-safe-open-folder-and-adapter-boundary), [Security](architecture/security.md), [Workspace discovery](architecture/workspace-and-integration.md).
+- [ ] **Phase P3: SwiftUI on macOS end to end.** Done when both integration modes work with native evidence. Source: [P3](#p3--first-complete-native-vertical-slice-swiftui-macos), [Preview and interaction](architecture/preview.md).
+
+Later:
+
+- [ ] **Phase P4: web DOM engine and paired Web workbench.** Source: [P4](#p4--web-native-dom-and-flutter-web-workbench).
+- [ ] **Phase P5: further native engines, one at a time.** Source: [P5](#p5--expand-native-engines-independently).
+- [ ] **Phase P6: advanced preview, tests and packaging docs.** Source: [P6](#p6--advanced-preview-tests-usability-and-performance), [Testing](architecture/testing.md).
+
+Small documentation work that can happen at any time:
+
+- [ ] **Check the vault links automatically.** [AGENTS.md](../AGENTS.md) asks to keep internal links correct, and nothing checks them yet.
+
+Release, publishing, paid CI and signing need a separate owner approval, as stated in [AGENTS.md](../AGENTS.md).
+
 ## P0 — Confirm contracts and reduce risk (before broad code)
 
 - Review existing UILens Swift behavior and Figma concepts only if the user authorizes access. Do not copy code or assets across repositories without permission; use the desired scenarios as product contract.
