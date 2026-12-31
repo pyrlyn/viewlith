@@ -12,5 +12,5 @@ Start at [README](../README.md). These are proposed design decisions for impleme
 - [Workbench UI](architecture/workbench-ui.md)
 - [Security](architecture/security.md)
 - [Testing](architecture/testing.md)
-- [Roadmap](roadmap.md)
+- [Roadmap, status and remaining work](roadmap.md)
 - [Agent prompt](agent-implementation-prompt.md)
