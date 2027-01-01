@@ -39,6 +39,8 @@ So far: the [first protocol messages](architecture/protocol.md#the-schema-so-far
 - Implement build planning without executing until approved; owned scratch artifacts, source integrity, cancellation, per-session caps. Test malicious/unknown folders and process cleanup.
 - Define developer opt-in embedded SDK contract and standalone generated host strategy, same stories/args; no universal compiler and no automatic unapproved package installs.
 
+So far: the [first rules of the broker](architecture/security.md#the-broker-so-far) exist as a library with tests on Linux: it starts nothing in an untrusted folder, starts one approved fixture adapter, names missing tools and stops what it started. Detection, the manifest, the local channel, limits per session, builds and pairing do not exist. The gates of P0 and P1 are still open; this part needs nothing from them.
+
 **Gate:** opening a synthetic project safely detects a target; untrusted folder never starts commands; trusted adapter launches exact fixture, reports missing dependencies, stops own processes. Browser can't spawn executable; pairing explicitly tested.
 
 ## P3 — First complete native vertical slice: SwiftUI macOS

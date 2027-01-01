@@ -1,6 +1,6 @@
 # Viewlith
 
-**Architecture proposal — documentation, one small browser fixture and the first protocol messages as JSON Schema only.** Viewlith is a universal, interactive component workbench: a Storybook-like experience for real UI components from different languages, frameworks, and operating systems. One consistent Flutter UI for macOS, Windows, Linux and Web; genuine framework-owned rendering, not approximations painted by the workbench.
+**Architecture proposal — documentation, one small browser fixture, the first protocol messages as JSON Schema and the first rules of the broker as a tested Dart library. There is no program to run yet.** Viewlith is a universal, interactive component workbench: a Storybook-like experience for real UI components from different languages, frameworks, and operating systems. One consistent Flutter UI for macOS, Windows, Linux and Web; genuine framework-owned rendering, not approximations painted by the workbench.
 
 ## Product
 
