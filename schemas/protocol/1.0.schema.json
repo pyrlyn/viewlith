@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://viewlith.invalid/protocol/1.0.schema.json",
+  "title": "Viewlith protocol 1.0",
+  "description": "Every message a side acts on. An unknown, missing or wrong field refuses the whole message.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/capabilities"
+    },
+    {
+      "$ref": "#/$defs/story.setArgs"
+    },
+    {
+      "$ref": "#/$defs/story.setArgs.result"
+    },
+    {
+      "$ref": "#/$defs/frame.ready"
+    },
+    {
+      "$ref": "#/$defs/frame.ack"
+    },
+    {
+      "$ref": "#/$defs/error"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "counter": {
+      "description": "A Web workbench holds numbers as doubles, so a larger integer would change on the way.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "patch": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/id"
+              },
+              "type": {
+                "const": "boolean"
+              },
+              "value": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "path",
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/id"
+              },
+              "type": {
+                "const": "number"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "path",
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/id"
+              },
+              "type": {
+                "const": "string"
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "path",
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "capabilities": {
+      "description": "What one engine version supports on one host. What is not listed is unsupported, so there is no way to say no.",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "capabilities"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "engineId": {
+          "$ref": "#/$defs/id"
+        },
+        "hostId": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/counter"
+        },
+        "engineVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "capabilities": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-zA-Z]*(\\.[a-z][a-zA-Z]*)*$",
+            "maxLength": 128
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "const": true
+              },
+              {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "sessionId",
+        "engineId",
+        "hostId",
+        "generation",
+        "engineVersion",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    "story.setArgs": {
+      "description": "Changes arguments of one story, all of them or none.",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "story.setArgs"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "engineId": {
+          "$ref": "#/$defs/id"
+        },
+        "hostId": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/counter"
+        },
+        "storyId": {
+          "$ref": "#/$defs/id"
+        },
+        "expectedRevision": {
+          "$ref": "#/$defs/counter"
+        },
+        "patch": {
+          "$ref": "#/$defs/patch"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "sessionId",
+        "engineId",
+        "hostId",
+        "generation",
+        "storyId",
+        "expectedRevision",
+        "patch"
+      ],
+      "additionalProperties": false
+    },
+    "story.setArgs.result": {
+      "description": "The arguments were changed.",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "story.setArgs.result"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "engineId": {
+          "$ref": "#/$defs/id"
+        },
+        "hostId": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/counter"
+        },
+        "storyId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/counter"
+        },
+        "accepted": {
+          "$ref": "#/$defs/patch"
+        },
+        "frameScheduled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "sessionId",
+        "engineId",
+        "hostId",
+        "generation",
+        "storyId",
+        "revision",
+        "accepted",
+        "frameScheduled"
+      ],
+      "additionalProperties": false
+    },
+    "frame.ready": {
+      "description": "Describes a frame; its bytes follow on their own, never in JSON.",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "frame.ready"
+        },
+        "seq": {
+          "$ref": "#/$defs/counter"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "engineId": {
+          "$ref": "#/$defs/id"
+        },
+        "hostId": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/counter"
+        },
+        "storyId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/counter"
+        },
+        "frameId": {
+          "$ref": "#/$defs/id"
+        },
+        "surfaceId": {
+          "$ref": "#/$defs/id"
+        },
+        "logical": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "pixels": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mediaType": {
+          "const": "image/png"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "seq",
+        "sessionId",
+        "engineId",
+        "hostId",
+        "generation",
+        "storyId",
+        "revision",
+        "frameId",
+        "surfaceId",
+        "logical",
+        "pixels",
+        "scale",
+        "mediaType",
+        "byteLength"
+      ],
+      "additionalProperties": false
+    },
+    "frame.ack": {
+      "description": "The workbench has shown or dropped the frame; the host may send the next one.",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "frame.ack"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "engineId": {
+          "$ref": "#/$defs/id"
+        },
+        "hostId": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/counter"
+        },
+        "frameId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "sessionId",
+        "engineId",
+        "hostId",
+        "generation",
+        "frameId"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "description": "The request with this id was refused and nothing of it was applied.",
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "1.0"
+        },
+        "type": {
+          "const": "error"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/id"
+        },
+        "code": {
+          "enum": [
+            "malformed",
+            "too-large",
+            "unsupported-version",
+            "unknown-type",
+            "unknown-field",
+            "invalid-field",
+            "wrong-session",
+            "stale-generation",
+            "stale-revision",
+            "unavailable"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "For the user: what to fix. No secrets and no absolute paths."
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "expectedRevision": {
+          "$ref": "#/$defs/counter",
+          "description": "The current revision, with stale-revision only."
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "id",
+        "sessionId",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "code": {
+            "const": "stale-revision"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "then": {
+        "required": [
+          "expectedRevision"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "expectedRevision"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -43,3 +43,29 @@ Success returns revision 4, accepted values and frame scheduling acknowledgment.
 Negotiate highest common major/minor; unsupported required capability is a structured unavailable result (no simulated substitute). Optional fields are additive; breaking semantics require new major adapter version. Unknown required message errors explicitly. No conflicting commands on same session; serialize story operations, coalesce argument updates, keep event and build generation monotonic. Cap pending requests, frame sizes, diagnostic sizes, catalogs and queues. Prioritize control/input over frame delivery; drop obsolete frames, never drop critical acknowledgments or coalesced terminal errors. Bound request timeouts and cancel on session termination.
 
 Document exact schema examples and versioned fixtures for happy path, unsupported operations, repeated packets, malformed messages, canceled builds, late old frames, disconnect/reconnect and stale revisions. Use one canonical schema artifact across Dart/Swift/C#/Kotlin/JS adapters. Keep engine SDK small; a third-party adapter must pass conformance and trust review.
+
+## The schema so far
+
+[1.0.schema.json](../../schemas/protocol/1.0.schema.json) is the source of truth for the messages that exist. [1.0.fixtures.json](../../schemas/protocol/1.0.fixtures.json) holds messages every adapter must accept and messages it must refuse, with the place and the rule that refuses them. No program reads them yet.
+
+```bash
+python3 -m pip install -r schemas/protocol/requirements.txt
+python3 -m unittest schemas/protocol/conformance_test.py
+```
+
+| Message | Kind | For |
+|---|---|---|
+| `capabilities` | event | what one engine version supports on one host; a name that is absent is unsupported, and there is no way to write "no" |
+| `story.setArgs` | request | changes arguments against an expected revision, all or none |
+| `story.setArgs.result` | response | the new revision and the accepted values |
+| `frame.ready` | event | describes a frame; the bytes follow on their own |
+| `frame.ack` | event | the frame was shown or dropped |
+| `error` | response | why a request was refused; with `stale-revision` also the current revision |
+
+Chosen here, and **proposed** until the first adapter speaks it:
+
+- The names `story.setArgs.result` and `error`, the error codes, and the limits: 128 characters for an id, 16,384 for a text value, 2,000 for a diagnostic, 256 changes in one patch.
+- The build generation is called `generation`, as in the example above.
+- Counters stop at 2^53 - 1. A Web workbench holds every number as a double, and a larger one would change on the way.
+
+Not in the schema, because the design does not settle it yet: `hello` with pairing and consent, the story manifest and argument schema, input events (mouse, keyboard, text composition), the unit of a frame's timestamp, its color format and damage. A schema also cannot say what depends on earlier messages: repeated packets, late frames and the order of sequence numbers belong to the tests of the session client.
