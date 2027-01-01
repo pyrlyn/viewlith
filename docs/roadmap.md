@@ -11,6 +11,18 @@ The deliverable of this repository is the plan. An implementing agent should cre
 
 **Gate:** concrete evidence (fixture, capture, input action, logs and limits) on actual host, no fake rendered buttons, clear Web limitations. Reject unsupported transport, revise contract before bulk UI.
 
+### P0 evidence
+
+| Item | State |
+|---|---|
+| Decisions for broker, wire schema, media and capabilities | Recorded in [P0 contract decisions](decisions/p0-contracts.md), with the open questions for the owner |
+| Limits of the Web | Written down in [Limits of the Web](architecture/web-limits.md) |
+| Flutter version | Proposed, not built yet |
+| DOM button in a sandboxed iframe | `fixtures/dom/button` exists. Its message and coordinate rules pass in Node 22. **It has not run in a browser yet**, and a capture needs a test driver |
+| SwiftUI button in a story host | Not started. It needs a Mac on Apple Silicon with Xcode |
+
+The gate is open until both spikes have run on a real host.
+
 ## P1 — Workbench shell and shared domain/protocol
 
 - Create Flutter desktop/Web app and minimal Dart packages domain, protocol, session_client, ui_kit. Shared theme tokens and native desktop chrome. Build coherent left catalog, center preview, right args, action/tests panel, workspace header with design references; route basic responsive panes and accessibility.
