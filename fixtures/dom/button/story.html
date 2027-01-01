@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Button story</title>
+  <!-- The component under test: a button of the browser itself, drawn and focused by the browser. -->
+  <button id="button" type="button">Save</button>
+  <script src="contract.js"></script>
+  <script>
+    const { VERSION, HOST_MESSAGES, accept } = globalThis.ViewlithFixture;
+    const button = document.getElementById("button");
+    let port = null;
+    let session = null;
+    let presses = 0;
+
+    const send = (type, fields = {}) => port?.postMessage({ v: VERSION, type, ...session, ...fields });
+
+    function receive({ data }) {
+      if (!accept(data, HOST_MESSAGES, session).ok) return;
+      if (data.type === "story.setArgs") {
+        // textContent, so that a label can never become markup.
+        button.textContent = data.label;
+        button.disabled = !data.enabled;
+        send("args.applied", { revision: data.revision });
+      }
+      if (data.type === "close") {
+        send("closed");
+        port.close();
+        port = null;
+      }
+    }
+
+    // Only the page that embeds the story may open the channel, and only once.
+    window.addEventListener("message", (event) => {
+      if (port || event.source !== window.parent || event.ports.length !== 1) return;
+      const claimed = { sessionId: event.data?.sessionId, generation: event.data?.generation };
+      if (!accept(event.data, HOST_MESSAGES, claimed).ok || event.data.type !== "hello") return;
+      session = claimed;
+      port = event.ports[0];
+      port.onmessage = receive;
+      send("story.ready", { originOpaque: self.origin === "null", width: innerWidth, height: innerHeight });
+    });
+
+    button.addEventListener("pointerdown", (event) => send("input.seen", { kind: "pointer", trusted: event.isTrusted }));
+    button.addEventListener("keydown", (event) => send("input.seen", { kind: "keyboard", trusted: event.isTrusted }));
+    button.addEventListener("focus", () => send("focus.changed", { focused: true }));
+    button.addEventListener("blur", () => send("focus.changed", { focused: false }));
+    button.addEventListener("click", () => send("action", { name: "press", count: ++presses }));
+  </script>
+</html>

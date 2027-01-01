@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>DOM fixture: one button in a sandboxed iframe</title>
+  <!-- A test page, not a design: the workbench is not built yet. -->
+  <h1>DOM fixture: one button in a sandboxed iframe</h1>
+  <p>Click the button, then reach it with Tab and press Enter or Space. Then press Close.</p>
+  <iframe id="story" title="Button story" src="story.html" sandbox="allow-scripts" width="240" height="120"></iframe>
+  <p><button id="close" type="button">Close the story</button></p>
+  <ul id="checks"></ul>
+  <script src="contract.js"></script>
+  <script>
+    const { VERSION, STORY_MESSAGES, accept } = globalThis.ViewlithFixture;
+    const frame = document.getElementById("story");
+    const session = { sessionId: crypto.randomUUID(), generation: 1 };
+    const checks = new Map(
+      [
+        "the story has an origin of its own",
+        "the page cannot read the story's document",
+        "new arguments are applied",
+        "a pointer press is real input",
+        "a key press is real input",
+        "the button takes and gives up focus",
+        "a press is reported as an action",
+        "the story closes",
+      ].map((name) => [name, "waiting"]),
+    );
+    const seen = { focused: false };
+
+    function show() {
+      document.getElementById("checks").replaceChildren(
+        ...[...checks].map(([name, result]) => Object.assign(document.createElement("li"), { textContent: `${result}: ${name}` })),
+      );
+    }
+
+    // A failure stays: a later good event does not take it back.
+    function record(name, passed) {
+      if (checks.get(name) !== "FAIL") checks.set(name, passed ? "pass" : "FAIL");
+      show();
+    }
+
+    function receive({ data }) {
+      const result = accept(data, STORY_MESSAGES, session);
+      if (!result.ok) return console.error("refused", result.code, result.message);
+      if (data.type === "story.ready") record("the story has an origin of its own", data.originOpaque);
+      if (data.type === "args.applied") record("new arguments are applied", data.revision === 1);
+      if (data.type === "input.seen") record(`a ${data.kind === "pointer" ? "pointer" : "key"} press is real input`, data.trusted);
+      if (data.type === "focus.changed") {
+        if (!data.focused) record("the button takes and gives up focus", seen.focused);
+        seen.focused = data.focused;
+      }
+      if (data.type === "action") record("a press is reported as an action", data.name === "press");
+      if (data.type === "closed") {
+        frame.remove();
+        record("the story closes", document.getElementById("story") === null);
+      }
+    }
+
+    const channel = new MessageChannel();
+    const send = (type, fields = {}) => channel.port1.postMessage({ v: VERSION, type, ...session, ...fields });
+    channel.port1.onmessage = receive;
+    frame.addEventListener("load", () => {
+      let readable = false;
+      try {
+        readable = frame.contentWindow.document !== undefined;
+      } catch {
+        // Expected: the browser refuses it.
+      }
+      record("the page cannot read the story's document", !readable);
+      // The target is "*" because a sandboxed page has no origin to name. Only the port goes this way;
+      // everything after it travels on the channel, which no other page holds.
+      frame.contentWindow.postMessage({ v: VERSION, type: "hello", ...session, sandboxed: true }, "*", [channel.port2]);
+      send("story.setArgs", { revision: 1, label: "Save changes", enabled: true });
+    }, { once: true });
+    document.getElementById("close").addEventListener("click", () => send("close"), { once: true });
+    show();
+  </script>
+</html>

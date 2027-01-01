@@ -1,6 +1,6 @@
 # Viewlith
 
-**Architecture proposal — documentation only.** Viewlith is a universal, interactive component workbench: a Storybook-like experience for real UI components from different languages, frameworks, and operating systems. One consistent Flutter UI for macOS, Windows, Linux and Web; genuine framework-owned rendering, not approximations painted by the workbench.
+**Architecture proposal — documentation and one small browser fixture only.** Viewlith is a universal, interactive component workbench: a Storybook-like experience for real UI components from different languages, frameworks, and operating systems. One consistent Flutter UI for macOS, Windows, Linux and Web; genuine framework-owned rendering, not approximations painted by the workbench.
 
 ## Product
 
