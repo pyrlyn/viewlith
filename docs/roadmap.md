@@ -29,6 +29,8 @@ The gate is open until both spikes have run on a real host.
 - Define JSON Schema for commands, events, capabilities, story manifest, props, revisions, frame metadata and errors; generate conformance fixtures; implement pure typed models, serialization validation and fake transport for shell unit/Widget tests.
 - UI fixtures use plainly labeled synthetic data only; don't imply that actual engines run yet.
 
+So far: the [first protocol messages](architecture/protocol.md#the-schema-so-far) have a schema and fixtures. No package, model or shell exists.
+
 **Gate:** compile and run same application shell on all four targets, keyboard and screen resizing verified; same design tokens/states; protocol test fixture passing; no native claims yet.
 
 ## P2 — Broker, safe Open Folder and adapter boundary

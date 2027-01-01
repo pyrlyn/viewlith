@@ -1,0 +1,573 @@
+{
+  "valid": [
+    {
+      "name": "capabilities",
+      "message": {
+        "v": "1.0",
+        "type": "capabilities",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "engineVersion": "0.1.0",
+        "capabilities": {
+          "input.pointer": true,
+          "input.keyboard": true,
+          "frame": {
+            "maxWidth": 4096,
+            "maxHeight": 4096,
+            "maxBytes": 16777216
+          }
+        }
+      }
+    },
+    {
+      "name": "story.setArgs",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "name": "story.setArgs.result",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs.result",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "revision": 4,
+        "accepted": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false
+          }
+        ],
+        "frameScheduled": true
+      }
+    },
+    {
+      "name": "frame.ready",
+      "message": {
+        "v": "1.0",
+        "type": "frame.ready",
+        "seq": 9007199254740991,
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "revision": 4,
+        "frameId": "f12",
+        "surfaceId": "main",
+        "logical": {
+          "width": 120.5,
+          "height": 44
+        },
+        "pixels": {
+          "width": 241,
+          "height": 88
+        },
+        "scale": 2,
+        "mediaType": "image/png",
+        "byteLength": 5321
+      }
+    },
+    {
+      "name": "frame.ack",
+      "message": {
+        "v": "1.0",
+        "type": "frame.ack",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "frameId": "f12"
+      }
+    },
+    {
+      "name": "error",
+      "message": {
+        "v": "1.0",
+        "type": "error",
+        "id": "req-42",
+        "sessionId": "s1",
+        "code": "stale-revision",
+        "message": "The story changed in the meantime. Try again.",
+        "retryable": true,
+        "expectedRevision": 5
+      }
+    },
+    {
+      "name": "capabilities of an engine that supports nothing",
+      "message": {
+        "v": "1.0",
+        "type": "capabilities",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "engineVersion": "0.1.0",
+        "capabilities": {}
+      }
+    },
+    {
+      "name": "error without a revision",
+      "message": {
+        "v": "1.0",
+        "type": "error",
+        "id": "req-42",
+        "sessionId": "s1",
+        "code": "unavailable",
+        "message": "The story changed in the meantime. Try again.",
+        "retryable": false
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "another version",
+      "message": {
+        "v": "2.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ]
+      },
+      "at": "/v",
+      "rule": "const"
+    },
+    {
+      "name": "an unknown field",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ],
+        "extra": 1
+      },
+      "at": "",
+      "rule": "additionalProperties"
+    },
+    {
+      "name": "an unknown field inside a change",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false,
+            "extra": 1
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ]
+      },
+      "at": "/patch/0",
+      "rule": "additionalProperties"
+    },
+    {
+      "name": "no session",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ]
+      },
+      "at": "",
+      "rule": "required"
+    },
+    {
+      "name": "no expected revision",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ]
+      },
+      "at": "",
+      "rule": "required"
+    },
+    {
+      "name": "no changes",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": []
+      },
+      "at": "/patch",
+      "rule": "minItems"
+    },
+    {
+      "name": "a value that is not of the stated type",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": "false"
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ]
+      },
+      "at": "/patch/0/value",
+      "rule": "type"
+    },
+    {
+      "name": "a counter that a double cannot hold",
+      "message": {
+        "v": "1.0",
+        "type": "story.setArgs",
+        "id": "req-42",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 9007199254740992,
+        "storyId": "buttons.primary",
+        "expectedRevision": 3,
+        "patch": [
+          {
+            "path": "enabled",
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "path": "label",
+            "type": "string",
+            "value": "Speichern ✓"
+          },
+          {
+            "path": "opacity",
+            "type": "number",
+            "value": 0.1
+          }
+        ]
+      },
+      "at": "/generation",
+      "rule": "maximum"
+    },
+    {
+      "name": "a negative generation",
+      "message": {
+        "v": "1.0",
+        "type": "frame.ack",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": -1,
+        "frameId": "f12"
+      },
+      "at": "/generation",
+      "rule": "minimum"
+    },
+    {
+      "name": "an empty id",
+      "message": {
+        "v": "1.0",
+        "type": "frame.ack",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "frameId": ""
+      },
+      "at": "/frameId",
+      "rule": "minLength"
+    },
+    {
+      "name": "a capability that says no",
+      "message": {
+        "v": "1.0",
+        "type": "capabilities",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "engineVersion": "0.1.0",
+        "capabilities": {
+          "input.pointer": false,
+          "input.keyboard": true,
+          "frame": {
+            "maxWidth": 4096,
+            "maxHeight": 4096,
+            "maxBytes": 16777216
+          }
+        }
+      },
+      "at": "/capabilities/input.pointer",
+      "rule": "oneOf"
+    },
+    {
+      "name": "image bytes inside JSON",
+      "message": {
+        "v": "1.0",
+        "type": "frame.ready",
+        "seq": 9007199254740991,
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "revision": 4,
+        "frameId": "f12",
+        "surfaceId": "main",
+        "logical": {
+          "width": 120.5,
+          "height": 44
+        },
+        "pixels": {
+          "width": 241,
+          "height": 88
+        },
+        "scale": 2,
+        "mediaType": "image/png",
+        "byteLength": 5321,
+        "data": "iVBORw0KGgo="
+      },
+      "at": "",
+      "rule": "additionalProperties"
+    },
+    {
+      "name": "an empty frame",
+      "message": {
+        "v": "1.0",
+        "type": "frame.ready",
+        "seq": 9007199254740991,
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "storyId": "buttons.primary",
+        "revision": 4,
+        "frameId": "f12",
+        "surfaceId": "main",
+        "logical": {
+          "width": 120.5,
+          "height": 44
+        },
+        "pixels": {
+          "width": 241,
+          "height": 88
+        },
+        "scale": 2,
+        "mediaType": "image/png",
+        "byteLength": 0
+      },
+      "at": "/byteLength",
+      "rule": "minimum"
+    },
+    {
+      "name": "an error code nobody knows",
+      "message": {
+        "v": "1.0",
+        "type": "error",
+        "id": "req-42",
+        "sessionId": "s1",
+        "code": "oops",
+        "message": "The story changed in the meantime. Try again.",
+        "retryable": true,
+        "expectedRevision": 5
+      },
+      "at": "/code",
+      "rule": "enum"
+    },
+    {
+      "name": "a stale revision without the current one",
+      "message": {
+        "v": "1.0",
+        "type": "error",
+        "id": "req-42",
+        "sessionId": "s1",
+        "code": "stale-revision",
+        "message": "The story changed in the meantime. Try again.",
+        "retryable": true
+      },
+      "at": "",
+      "rule": "required"
+    },
+    {
+      "name": "a revision with another error",
+      "message": {
+        "v": "1.0",
+        "type": "error",
+        "id": "req-42",
+        "sessionId": "s1",
+        "code": "malformed",
+        "message": "The story changed in the meantime. Try again.",
+        "retryable": true,
+        "expectedRevision": 5
+      },
+      "at": "",
+      "rule": "not"
+    },
+    {
+      "name": "an unknown type",
+      "message": {
+        "v": "1.0",
+        "type": "frame.nack",
+        "sessionId": "s1",
+        "engineId": "swiftui",
+        "hostId": "h1",
+        "generation": 7,
+        "frameId": "f12"
+      },
+      "at": "",
+      "rule": "oneOf"
+    }
+  ]
+}

@@ -38,7 +38,8 @@ desktop systems. That part may then become a small native helper; the broker sta
 
 ## Wire schema
 
-- JSON Schema draft 2020-12 in `schemas/`, written with the first protocol package in P1.
+- JSON Schema draft 2020-12 in `schemas/`; the first messages are
+  [written down](../architecture/protocol.md#the-schema-so-far).
 - An object names every field it allows. A field the schema does not know refuses the message, and
   so does a missing required one: nothing is applied in part. This is for messages a side acts on.
 - New optional fields need a new minor version. Both sides use the highest version they share, so a
