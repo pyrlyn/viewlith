@@ -11,3 +11,28 @@ Viewlith executes foreign project code and compiler tooling; treat this as runni
 - Renderer adapters are extensible code, not automatically trusted plugins. Pin supported version/checksum, allowlist and confirm new adapter installs; validate capabilities and version negotiation. Unknown schemas/messages rejected fail-closed.
 - Screenshot baselines may be source-controlled only with explicit project choice. Accepted baseline diff requires informed human decision; do not publish or push files automatically.
 - Threat model and tests: malicious manifest traversal, build command injection, environment credential leak, cross-session routing, wrong generation, client origin spoof, replay, huge payload, path escape, sandbox/release isolation, resource exhaustion, remote preview without consent. Add explicit negative tests before enabling integration.
+
+## The broker so far
+
+`apps/host_broker` is a Dart library without dependencies and without a program around it. It holds the first of the rules above:
+
+- **Planning runs nothing.** A plan names the real folder, the real project folder, the adapter and its version, each program with the place its name leads to, and the arguments. That is what the user gets to see.
+- **An approval is for one plan.** Another folder, project or adapter needs its own. If a program, a required tool, an argument or the version is no longer what was approved, the start is refused as changed and waits for a new look. Folders are compared by their real path, so a link that leads elsewhere is another folder.
+- **The folder does not choose what runs.** Adapters come with the broker. A project that leaves the folder is refused, also through a link, and programs inside the folder are never used, whatever `PATH` says.
+- **Missing tools are named** before anything starts. Nothing is installed.
+- **The adapter gets little**: the project path as its last argument, `PATH`, and an empty folder of its own as working, home and temporary folder. No other variable of the broker reaches it.
+- **Stopping** asks the adapter and everything it started to end, kills what is left after two seconds and removes that folder. It works by process group, so nothing the broker did not start is touched.
+
+```bash
+cd apps/host_broker
+dart run test/broker_test.dart
+```
+
+The tests start real processes, with a shell script as the adapter; they say nothing about rendering. They ran on Linux only.
+
+Not covered:
+
+- This is no sandbox. An approved adapter runs with the rights of the user.
+- An approval does not cover what the project's files say, and ends with the broker. Where approvals are stored and how one is withdrawn is open.
+- A process that leaves its group on purpose is not followed, and adapters outlive a broker that crashes.
+- A program changed in place, at the same path, is not noticed.

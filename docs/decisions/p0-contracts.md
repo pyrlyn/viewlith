@@ -36,6 +36,10 @@ broker over the wire schema and stay in the language of their framework.
 To look at again if a spike shows that the Dart VM cannot stop a whole process tree on one of the
 desktop systems. That part may then become a small native helper; the broker stays.
 
+On Linux it can: a detached start gives the adapter a process group, and the broker signals the
+group. The same code is meant for macOS but has not run there. Windows has no such groups, so the
+broker refuses to start anything there until that is solved.
+
 ## Wire schema
 
 - JSON Schema draft 2020-12 in `schemas/`; the first messages are
@@ -70,6 +74,9 @@ because the Web already differs there (see [Web limits](../architecture/web-limi
 [official release list](https://docs.flutter.dev/install/archive). One stable release covers macOS,
 Windows, Linux and Web, and no code exists yet that would hold an older one. It is pinned exactly
 when the first package is added, and raised in a pull request of its own.
+
+The broker library has no Flutter in it. It asks for Dart 3.14.4 or a newer 3.x, the version its tests
+ran on; the exact pin waits for question 2 below.
 
 Not verified here: that the release builds the empty shell on all four targets. P1 starts with that.
 
